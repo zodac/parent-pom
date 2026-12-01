@@ -1,4 +1,4 @@
-FROM maven:3.10.0-eclipse-temurin-27
+FROM maven:3.10.2-eclipse-temurin-27
 
 RUN apt-get update && \
     apt-get install -yqq --no-install-recommends \

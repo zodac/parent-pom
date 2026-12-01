@@ -56,7 +56,7 @@ jobs:
           checkout-fetch-depth: 0
           java-distribution: "temurin"
           java-version: "27"
-          maven-version: "3.10.0"
+          maven-version: "3.10.2"
 
       # Run tests/lints/SonarQube against the pristine (committed) pom.xml. If we set the release version first,
       # `versions:set` leaves pom.xml modified but uncommitted, and SonarQube cannot compute blame.
