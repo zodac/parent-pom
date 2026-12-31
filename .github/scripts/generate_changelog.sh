@@ -26,7 +26,7 @@
 # ------------------------------------------------------------------------------
 set -eo pipefail
 
-GIT_REPO_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
+GIT_REPO_URL="${GITHUB_SERVER_URL:?}/${GITHUB_REPOSITORY:?}"
 
 # Get commit messages with commit hash and raw message separated (falls back to all commits if none is provided)
 previous_git_tag="${1}"
@@ -45,10 +45,10 @@ commit_message=""
 
 # Process commits and categorize them
 while IFS= read -r line; do
-	if [[ "$line" == "---END---" ]]; then
+	if [[ "${line}" == "---END---" ]]; then
 		# Process the full commit message line by line
 		while IFS= read -r msg_line; do
-			if [[ "$msg_line" =~ ^\[([A-Za-z0-9_.-]+)\]\ (.+) ]]; then
+			if [[ "${msg_line}" =~ ^\[([A-Za-z0-9_.-]+)\]\ (.+) ]]; then
 				category="${BASH_REMATCH[1]}"
 				message="${BASH_REMATCH[2]}"
 				categories["${category}"]+="- [[${commit_hash}](${GIT_REPO_URL}/commit/${commit_hash})] ${message}"$'\n'
@@ -70,12 +70,12 @@ changelog_content=$(mktemp)
 
 {
 	# Collect and sort all categories
-	IFS=$'\n' && mapfile -t sorted < <(printf "%s\n" "${!categories[@]}" | sort) && unset IFS
+	IFS=$'\n' && mapfile -t sorted < <(printf "%s\n" "${!categories[@]}" | sort || true) && unset IFS
 
 	# Print all categories
 	for cat in "${sorted[@]}"; do
 		echo "**[${cat}]**"
-		echo "${categories[$cat]}"
+		echo "${categories[${cat}]}"
 		echo ""
 	done
 } >>"${changelog_content}"
@@ -85,4 +85,4 @@ changelog_content=$(mktemp)
 	echo "changelog_content<<EOF"
 	cat "${changelog_content}"
 	echo "EOF"
-} >>"${GITHUB_ENV}"
+} >>"${GITHUB_ENV:?}"

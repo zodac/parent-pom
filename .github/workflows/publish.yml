@@ -13,7 +13,13 @@ permissions:
   actions: write
 
 jobs:
+  lint:
+    uses: ./.github/workflows/lint.yml
+    permissions:
+      contents: read
+
   build-and-publish:
+    needs: lint
     runs-on: ubuntu-latest
     env:
       has_changes: "false"
@@ -39,7 +45,7 @@ jobs:
         run: |
           version=$(cat VERSION)
           echo "Using version: ${version}"
-          echo "version=$version" >> $GITHUB_OUTPUT
+          echo "version=${version}" >> "${GITHUB_OUTPUT}"
 
       # Set up Java & Maven to execute tests
       - name: Cache local .m2
@@ -122,7 +128,7 @@ jobs:
             PREV_TAG=""
           fi
 
-          echo "prev_tag=${PREV_TAG}" >> $GITHUB_OUTPUT
+          echo "prev_tag=${PREV_TAG}" >> "${GITHUB_OUTPUT}"
 
       - name: Generate categorized changelog
         id: changelog

@@ -45,5 +45,5 @@ if git diff --cached --quiet; then
 	echo "No changes to commit"
 else
 	git commit -m "[CI] Prepare next version: ${next_version}"
-	echo "has_changes=true" >>"${GITHUB_ENV}"
+	echo "has_changes=true" >>"${GITHUB_ENV:?}"
 fi
