@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" child.project.url.inherit.append.path="false"
         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
@@ -9,7 +9,8 @@
     <packaging>pom</packaging>
     <name>[${project.artifactId}] Project</name>
     <description>Parent POM containing shared configuration and plugin management for zodac.net projects</description>
-    <url>https://github.com/zodac/parent-pom</url>
+    <!-- The URL and SCM are resolved in each child project, so its root artifactId must match its GitHub repository name (otherwise declare them there) -->
+    <url>https://github.com/zodac/${project.artifactId}</url>
 
     <licenses>
         <license>
@@ -27,10 +28,10 @@
         </developer>
     </developers>
 
-    <scm>
-        <connection>scm:git:git://github.com/zodac/parent-pom.git</connection>
-        <developerConnection>scm:git:ssh://github.com/zodac/parent-pom.git</developerConnection>
-        <url>https://github.com/zodac/parent-pom</url>
+    <scm child.scm.connection.inherit.append.path="false" child.scm.developerConnection.inherit.append.path="false" child.scm.url.inherit.append.path="false">
+        <connection>scm:git:git://github.com/zodac/${project.artifactId}.git</connection>
+        <developerConnection>scm:git:ssh://github.com/zodac/${project.artifactId}.git</developerConnection>
+        <url>https://github.com/zodac/${project.artifactId}</url>
     </scm>
 
     <distributionManagement>
