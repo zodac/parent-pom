@@ -74,6 +74,12 @@
         <!-- Publish Properties -->
         <skip-gpg-signing>true</skip-gpg-signing>
 
+        <!-- BOM Versions -->
+        <!-- Only the versions are set here. Each project imports the BOMs that it uses in its own <dependencyManagement>, with these properties -->
+        <junit-bom.version>6.1.3</junit-bom.version>
+        <quarkus.version>4.0.1</quarkus.version>
+        <selenium.version>4.54.0</selenium.version>
+
         <!-- 3PP Versions -->
         <ashot.version>1.5.4</ashot.version>
         <clique.version>4.1.0</clique.version>
@@ -86,13 +92,10 @@
         <lombok.version>1.18.48</lombok.version>
         <osgi-annotation.version>8.1.0</osgi-annotation.version>
         <password4j.version>1.8.4</password4j.version>
-        <selenium.version>4.54.0</selenium.version>
         <sqlite-jdbc.version>3.54.1.0</sqlite-jdbc.version>
-        <quarkus.version>4.0.1</quarkus.version>
 
         <!-- Test 3PP Versions -->
         <assertj-core.version>3.27.7</assertj-core.version>
-        <junit-bom.version>6.1.3</junit-bom.version>
 
         <!-- Plugin Versions -->
         <build-helper-maven-plugin.version>3.9.0</build-helper-maven-plugin.version>
@@ -159,29 +162,11 @@
         <spotbugs-include-file>${ci-config-directory}/spotbugs-include-filter-file.xml</spotbugs-include-file>
     </properties>
 
+    <!-- Never import a BOM here (<scope>import</scope>), only set its version in the 'BOM Versions' properties above. Every project would inherit it,
+         and a BOM also sets the versions of libraries that it shares with others: the Quarkus BOM broke a Spring Boot project, by changing the
+         version of Micrometer that Spring Boot needs -->
     <dependencyManagement>
         <dependencies>
-            <dependency>
-                <groupId>org.junit</groupId>
-                <artifactId>junit-bom</artifactId>
-                <version>${junit-bom.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-            <dependency>
-                <groupId>io.quarkus.platform</groupId>
-                <artifactId>quarkus-bom</artifactId>
-                <version>${quarkus.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-            <dependency>
-                <groupId>org.seleniumhq.selenium</groupId>
-                <artifactId>selenium-bom</artifactId>
-                <version>${selenium.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
             <dependency>
                 <groupId>ru.yandex.qatools.ashot</groupId>
                 <artifactId>ashot</artifactId>
@@ -965,6 +950,47 @@
             <plugin>
                 <groupId>com.github.ekryd.sortpom</groupId>
                 <artifactId>sortpom-maven-plugin</artifactId>
+            </plugin>
+            <!-- The 'BOM Versions' properties aren't used by any dependency here, so versions:update-properties must be told what they're for.
+                 Any new property there must also be added here, or it's never updated -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>versions-maven-plugin</artifactId>
+                <inherited>false</inherited>
+                <configuration>
+                    <properties>
+                        <property>
+                            <name>junit-bom.version</name>
+                            <dependencies>
+                                <dependency>
+                                    <groupId>org.junit</groupId>
+                                    <artifactId>junit-bom</artifactId>
+                                    <type>pom</type>
+                                </dependency>
+                            </dependencies>
+                        </property>
+                        <property>
+                            <name>quarkus.version</name>
+                            <dependencies>
+                                <dependency>
+                                    <groupId>io.quarkus.platform</groupId>
+                                    <artifactId>quarkus-bom</artifactId>
+                                    <type>pom</type>
+                                </dependency>
+                            </dependencies>
+                        </property>
+                        <property>
+                            <name>selenium.version</name>
+                            <dependencies>
+                                <dependency>
+                                    <groupId>org.seleniumhq.selenium</groupId>
+                                    <artifactId>selenium-bom</artifactId>
+                                    <type>pom</type>
+                                </dependency>
+                            </dependencies>
+                        </property>
+                    </properties>
+                </configuration>
             </plugin>
         </plugins>
     </build>
