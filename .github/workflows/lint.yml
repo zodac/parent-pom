@@ -27,4 +27,4 @@ jobs:
 
       # All but the java step, which Publish runs with SonarQube
       - name: Run the linters
-        run: .github/scripts/lint_and_tests.sh docker:hadolint markdown shell workflows
+        run: .github/scripts/lint_and_tests.sh boms docker:hadolint markdown shell workflows
