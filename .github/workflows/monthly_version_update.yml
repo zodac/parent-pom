@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   update:
-    uses: zodac/code-quality-config/.github/workflows/monthly_update.yml@1.9.0
+    uses: zodac/code-quality-config/.github/workflows/monthly_update.yml@1.12.2
     with:
       commit-subject: "[CI] Updating versions"
     secrets:
